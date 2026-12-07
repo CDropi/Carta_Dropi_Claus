@@ -1,0 +1,305 @@
+/* ============================================================
+   Carta a Dropi Claus — estilos
+   Archivo: css/estilos.css
+   Misma línea de la primera app de Diagnóstico: naranja con damero,
+   botón píldora oscuro y Codi. Títulos en Anton (mayúsculas) y textos
+   en Montserrat. La carta es una hoja de papel crema con renglones.
+   ============================================================ */
+
+/* Montserrat Light y Bold van en fonts/; 400–600 llegan de Google Fonts
+   junto con Anton (ver index.html). */
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+:root{
+  --naranja:#F44F0D;
+  --naranja-logo:#ED6F1D;
+  --pildora:#242424;
+  --pildora-hover:#333;
+  --papel:#FFF8EE;
+  --tinta:#2B1810;
+  --tinta-suave:#7A5A48;
+  --renglon:rgba(237,111,29,.16);
+  --blanco:#FFFFFF;
+  --f-titulo:'Anton','Impact','Arial Narrow',sans-serif;
+  --f-texto:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;}
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--naranja);}
+body{
+  height:100%;
+  margin:0;
+  font-family:var(--f-texto);
+  font-weight:400;
+  color:#fff;
+  background-color:var(--naranja);
+  /* Damero casi imperceptible, igual que en la app de Diagnóstico. */
+  background-image:conic-gradient(from 0deg at 50% 50%,
+    rgba(255,255,255,.03) 0 25%, transparent 0 50%,
+    rgba(255,255,255,.03) 0 75%, transparent 0);
+  background-size:68px 68px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;}
+button,input{font-family:inherit;}
+strong{font-weight:700;}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.papel :focus-visible{outline-color:var(--naranja);}
+
+#app{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;}
+.pantalla{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:16px 22px 26px;
+  overflow-y:auto;overflow-x:hidden;
+}
+.grupo-centrado{width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;}
+
+/* ---- Barra superior ---- */
+.barra{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;min-height:44px;}
+.barra--centrada{justify-content:center;}
+.logo-barra{display:block;height:44px;width:auto;}
+.barra-hueco{width:40px;height:40px;flex-shrink:0;}
+.btn-circulo{
+  flex-shrink:0;width:40px;height:40px;padding:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06));
+}
+.btn-circulo img{width:17px;height:17px;}
+.btn-circulo:hover{background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.1));}
+
+/* ---- Tipografía ---- */
+.titulo{
+  margin:0;font-family:var(--f-titulo);font-weight:400;
+  text-transform:uppercase;line-height:1.08;letter-spacing:.01em;text-align:center;
+  overflow-wrap:anywhere;
+}
+.subtitulo,.parrafo{margin:12px 0 0;max-width:320px;text-align:center;font-size:15px;line-height:1.55;}
+.parrafo strong{font-weight:700;}
+.nota{margin:0 0 12px;font-size:13px;opacity:.9;}
+
+/* ---- Botón píldora oscuro ---- */
+.btn{
+  flex-shrink:0;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:220px;min-height:52px;padding:14px 30px;
+  border:none;border-radius:999px;
+  background:var(--pildora);color:#fff;
+  font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 10px 24px rgba(60,15,0,.3);
+  transition:background .15s ease,transform .15s ease;
+}
+.btn:hover{background:var(--pildora-hover);}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.6;cursor:default;}
+.enlace{
+  display:inline-block;margin-top:14px;padding:6px 10px;border:none;background:none;color:#fff;
+  font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+.error{min-height:18px;margin:6px 0 0;font-size:13px;font-weight:600;color:#fff;}
+.aviso{min-height:18px;margin:14px 0 10px;font-size:13px;font-weight:600;}
+
+/* ---- Codi ---- */
+.codi{display:block;width:auto;height:auto;}
+
+/* ============ 1 · Portada ============ */
+.logo-stand{display:block;width:min(62vw,240px);height:auto;}
+.titulo--portada{margin-top:clamp(18px,4vh,34px);font-size:clamp(40px,12vw,54px);max-width:340px;}
+.codi--portada{max-height:min(24vh,210px);margin:clamp(14px,3vh,26px) 0;}
+.formulario-nombre{width:100%;display:flex;flex-direction:column;align-items:center;}
+.etiqueta{font-weight:600;font-size:15px;margin-bottom:10px;}
+.campo{
+  width:100%;max-width:320px;padding:14px 20px;border-radius:999px;
+  border:2px solid transparent;background:#fff;color:var(--tinta);
+  font-size:16px;font-weight:600;text-align:center;
+  box-shadow:0 8px 20px rgba(60,15,0,.18);
+}
+.campo::placeholder{color:#a8948a;font-weight:500;}
+.campo:focus{outline:none;border-color:var(--pildora);}
+.formulario-nombre .btn{margin-top:8px;}
+
+/* ============ 2 · Instrucciones ============ */
+.titulo--saludo{margin-top:clamp(24px,5vh,44px);font-size:clamp(44px,13vw,58px);}
+.escena{flex:1 1 0;min-height:140px;width:100%;display:flex;align-items:center;justify-content:center;padding:16px 0;}
+.codi--escena{max-height:min(100%,360px);max-width:100%;object-fit:contain;}
+
+/* ============ Papel (carta) ============ */
+.papel{
+  position:relative;width:100%;
+  background-color:var(--papel);color:var(--tinta);
+  border-radius:22px;
+  box-shadow:0 16px 36px rgba(80,20,0,.28);
+}
+
+/* ============ 3 · Preguntas ============ */
+.papel--mini{margin-top:18px;padding:14px 18px 12px;flex-shrink:0;}
+.papel-para{display:block;height:46px;width:auto;}
+.renglones{list-style:none;margin:8px 0 0;padding:0 64px 0 0;}
+.renglon{
+  height:24px;border-bottom:1.5px solid var(--renglon);
+  display:flex;align-items:flex-end;padding-bottom:3px;
+  font-size:12px;font-weight:500;color:var(--tinta);
+  overflow:hidden;
+}
+.renglon span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.renglon--nuevo span{animation:escribir .45s steps(24,end) both;}
+@keyframes escribir{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}
+.cursor{display:block;width:2px;height:14px;background:var(--naranja-logo);animation:parpadeo 1s steps(1) infinite;}
+@keyframes parpadeo{50%{opacity:0;}}
+.codi--papel{position:absolute;right:-6px;bottom:-8px;height:112px;}
+
+.contador{margin:16px 0 0;font-family:var(--f-titulo);font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.92;}
+.pregunta{width:100%;margin-top:8px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.pregunta-texto{margin:0;font-weight:700;font-size:22px;line-height:1.3;max-width:330px;}
+.pregunta-ayuda{margin:8px 0 0;font-size:12.5px;opacity:.9;}
+.opciones{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.opcion{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:54px;padding:12px 18px;border-radius:999px;
+  border:2px solid transparent;background:#fff;color:var(--tinta);
+  font-size:15px;font-weight:600;line-height:1.3;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 6px 16px rgba(60,15,0,.16);
+  transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.opcion:hover{border-color:var(--pildora);}
+.opcion:active{transform:scale(.98);}
+.opcion[aria-pressed="true"]{background:var(--pildora);color:#fff;}
+.opcion-emoji{font-size:20px;line-height:1;}
+
+@keyframes entrar{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.anima-entrada{animation:entrar .32s ease both;}
+
+/* ============ 4 · Enviando ============ */
+.pantalla--enviando{justify-content:center;gap:34px;overflow:hidden;}
+.sobre-escena{width:240px;height:240px;display:flex;align-items:flex-end;justify-content:center;perspective:600px;}
+/* Sobre de 200x130. Capas, de atrás hacia adelante: fondo, solapa
+   abierta, carta, bolsillo frontal; al cerrarse, la solapa pasa al frente. */
+.sobre{position:relative;width:200px;height:130px;animation:volar 2.3s ease-in forwards;}
+.sobre-fondo{position:absolute;inset:0;border-radius:8px;background:#F7C9A6;z-index:0;}
+.sobre-carta{
+  position:absolute;left:16px;right:16px;bottom:8px;height:112px;z-index:2;
+  border-radius:6px;background:var(--papel);padding:16px 14px 0;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 2px 6px rgba(80,20,0,.15);
+  transform:translateY(-88px);
+  animation:entrarCarta .7s .15s ease-in-out forwards;
+}
+.sobre-carta span{display:block;height:3px;border-radius:2px;background:rgba(237,111,29,.22);}
+.sobre-carta span:first-child{width:45%;background:rgba(237,111,29,.55);}
+.sobre-frente{
+  position:absolute;inset:0;z-index:3;border-radius:0 0 8px 8px;
+  background:#FFE3CF;
+  clip-path:polygon(0 30%,50% 72%,100% 30%,100% 100%,0 100%);
+}
+.sobre-solapa{
+  position:absolute;left:0;right:0;top:0;height:82px;z-index:1;
+  background:#FFD3B2;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;transform:rotateX(180deg);
+  animation:cerrar .4s .9s ease-in-out forwards;
+}
+.sobre-sello{
+  position:absolute;left:50%;top:62px;width:28px;height:28px;margin-left:-14px;border-radius:50%;
+  background:var(--naranja);box-shadow:0 0 0 3px #FFD3B2;opacity:0;z-index:5;
+  animation:sellar .2s 1.3s ease-out forwards;
+}
+@keyframes entrarCarta{to{transform:translateY(0);}}
+@keyframes cerrar{0%{z-index:4;transform:rotateX(180deg);}100%{z-index:4;transform:rotateX(0deg);}}
+@keyframes sellar{from{opacity:0;transform:scale(1.6);}to{opacity:1;transform:scale(1);}}
+@keyframes volar{
+  0%,64%{transform:none;opacity:1;}
+  100%{transform:translate(170px,-360px) rotate(-16deg) scale(.45);opacity:0;}
+}
+.enviando-texto{margin:0;max-width:280px;text-align:center;font-weight:700;font-size:17px;line-height:1.45;}
+
+/* ============ 5 · Carta ============ */
+.pantalla--carta{padding-bottom:0;}
+.titulo--carta{margin-top:18px;font-size:clamp(36px,11vw,46px);}
+.papel--carta{
+  margin-top:18px;padding:26px 22px 30px;
+  font-size:15px;line-height:1.6;
+}
+.papel--carta p{margin:0 0 14px;}
+.papel--carta strong{color:var(--naranja-logo);}
+.carta-saludo{font-weight:700;font-size:17px;}
+.anima-carta{animation:desdoblar .6s ease both;}
+@keyframes desdoblar{from{opacity:0;transform:translateY(18px) scaleY(.94);transform-origin:top;}to{opacity:1;transform:none;}}
+
+.soluciones{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px;}
+.solucion{
+  position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;
+  padding:14px 14px 14px 12px;border-radius:16px;
+  background:#fff;border:1.5px solid rgba(237,111,29,.22);
+}
+.solucion-iso{width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:0 0 0 1px rgba(0,0,0,.06);}
+.papel--carta .solucion p{margin:0;}
+.solucion-titulo{font-weight:700;font-size:15px;line-height:1.3;}
+.solucion-nombre{font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--naranja-logo);margin-top:2px !important;}
+.solucion-texto{font-size:13px;line-height:1.5;color:var(--tinta-suave);margin-top:6px !important;}
+.carta-cierre{font-weight:700;}
+.firma{padding-right:110px;}
+.firma p{margin:0 !important;}
+.firma-logo{display:block;width:170px;height:auto;margin-top:6px;}
+.codi--carta{position:absolute;right:8px;bottom:12px;height:120px;}
+.btn--fijo{
+  position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  margin:22px 0 18px;
+}
+
+/* ============ 6 · Regalos fijos ============ */
+.titulo--seccion{margin-top:clamp(20px,4vh,36px);font-size:clamp(34px,10vw,44px);max-width:340px;}
+.fijos{list-style:none;width:100%;margin:22px 0;padding:0;display:flex;flex-direction:column;gap:12px;}
+.fijo{
+  display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;
+  padding:16px;border-radius:20px;background:var(--papel);color:var(--tinta);
+  box-shadow:0 10px 24px rgba(80,20,0,.2);
+}
+.fijo:nth-child(2){animation-delay:.08s;}
+.fijo:nth-child(3){animation-delay:.16s;}
+.fijo-emoji{
+  width:48px;height:48px;border-radius:14px;background:#FFE3CF;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.fijo p{margin:0;}
+.fijo-titulo{font-weight:700;font-size:15.5px;line-height:1.3;}
+.fijo-texto{margin-top:4px !important;font-size:13.5px;line-height:1.5;color:var(--tinta-suave);}
+.fijo-letra{margin-top:6px !important;font-size:11.5px;font-weight:600;color:var(--naranja-logo);}
+.pantalla--regalos .btn{margin-top:auto;}
+
+/* ============ 7 · Formulario ============ */
+.saco{font-size:76px;line-height:1;filter:drop-shadow(0 12px 18px rgba(80,20,0,.3));}
+.pantalla--formulario .parrafo{margin-bottom:10px;}
+.pantalla--formulario .btn{margin-top:14px;}
+
+/* ============ 8 · Confirmación ============ */
+.codi--confirmacion{max-height:min(30vh,250px);margin-bottom:10px;}
+
+@media (prefers-reduced-motion: reduce){
+  .anima-entrada,.anima-carta,.renglon--nuevo span,.cursor{animation:none;}
+  .sobre,.sobre-carta,.sobre-solapa,.sobre-sello{animation:none;}
+  .sobre-solapa{transform:none;z-index:4;}
+  .sobre-carta{transform:none;}
+  .sobre-sello{opacity:1;}
+  .opcion,.btn{transition:none;}
+}
+@media (max-height:670px){
+  .papel--mini{padding:10px 16px 8px;}
+  .papel-para{height:36px;}
+  .renglon{height:20px;}
+  .codi--papel{height:88px;}
+  .pregunta-texto{font-size:19px;}
+  .opcion{min-height:46px;padding:9px 16px;}
+  .opciones{gap:8px;margin-top:12px;}
+}
