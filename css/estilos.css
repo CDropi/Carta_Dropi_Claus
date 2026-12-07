@@ -276,12 +276,10 @@ strong{font-weight:700;}
 .fijo-titulo{font-weight:700;font-size:15.5px;line-height:1.3;}
 .fijo-texto{margin-top:4px !important;font-size:13.5px;line-height:1.5;color:var(--tinta-suave);}
 .fijo-letra{margin-top:6px !important;font-size:11.5px;font-weight:600;color:var(--naranja-logo);}
+.fijos{margin-bottom:14px;}
+.parrafo--entrega{margin:0 0 4px;}
+.pantalla--regalos .error{margin-bottom:10px;}
 .pantalla--regalos .btn{margin-top:auto;}
-
-/* ============ 7 · Formulario ============ */
-.saco{font-size:76px;line-height:1;filter:drop-shadow(0 12px 18px rgba(80,20,0,.3));}
-.pantalla--formulario .parrafo{margin-bottom:10px;}
-.pantalla--formulario .btn{margin-top:14px;}
 
 /* ============ 8 · Confirmación ============ */
 .codi--confirmacion{max-height:min(30vh,250px);margin-bottom:10px;}

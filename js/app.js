@@ -287,7 +287,13 @@ function pantallaCarta() {
   app.querySelector('#regalos').addEventListener('click', pantallaRegalos);
 }
 
-/* ============ 6 · Regalos fijos ============ */
+/* ============ 6 · Regalos + formulario ============ */
+// El formulario se abre con un enlace normal (target="_blank"): en los
+// celulares es más confiable que window.open, que a veces se bloquea.
+function enlaceFormulario(clase, contenido, id) {
+  return `<a class="${clase}" id="${id}" href="${escapar(AJUSTES.formularioUrl)}" target="_blank" rel="noopener">${contenido}</a>`;
+}
+
 function pantallaRegalos() {
   mostrar(`
     <section class="pantalla pantalla--regalos">
@@ -305,33 +311,13 @@ function pantallaRegalos() {
             </div>
           </li>`).join('')}
       </ol>
-      <button class="btn" type="button" id="quiero">${texto(TEXTOS.regalosBoton)}</button>
+      <p class="parrafo parrafo--entrega">${texto(TEXTOS.regalosEntrega)}</p>
+      <p class="error" id="error-formulario" role="alert"></p>
+      ${AJUSTES.formularioUrl
+        ? enlaceFormulario('btn', texto(TEXTOS.regalosBoton), 'quiero')
+        : `<button class="btn" type="button" id="quiero">${texto(TEXTOS.regalosBoton)}</button>`}
     </section>`);
-  app.querySelector('#quiero').addEventListener('click', pantallaFormulario);
-}
-
-/* ============ 7 · ¿Dónde te dejo tus regalos? ============ */
-// El formulario se abre con un enlace normal (target="_blank"): en los
-// celulares es más confiable que window.open, que a veces se bloquea.
-function enlaceFormulario(clase, contenido, id) {
-  return `<a class="${clase}" id="${id}" href="${escapar(AJUSTES.formularioUrl)}" target="_blank" rel="noopener">${contenido}</a>`;
-}
-
-function pantallaFormulario() {
-  mostrar(`
-    <section class="pantalla pantalla--formulario">
-      <div class="barra barra--centrada"><img class="logo-barra" src="${IMG.logoStand}" alt="Stand de los Deseos by Dropi"></div>
-      <div class="grupo-centrado">
-        <div class="saco" aria-hidden="true">🎁</div>
-        <h1 class="titulo titulo--seccion">${texto(TEXTOS.formularioTitulo)}</h1>
-        <p class="parrafo">${texto(TEXTOS.formularioTexto)}</p>
-        <p class="error error--claro" id="error-formulario" role="alert"></p>
-        ${AJUSTES.formularioUrl
-          ? enlaceFormulario('btn', texto(TEXTOS.formularioBoton), 'enviar')
-          : `<button class="btn" type="button" id="enviar">${texto(TEXTOS.formularioBoton)}</button>`}
-      </div>
-    </section>`);
-  app.querySelector('#enviar').addEventListener('click', () => {
+  app.querySelector('#quiero').addEventListener('click', () => {
     if (!AJUSTES.formularioUrl) {
       app.querySelector('#error-formulario').textContent = TEXTOS.formularioFalta;
       return;

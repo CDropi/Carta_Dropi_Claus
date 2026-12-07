@@ -15,9 +15,9 @@ const AJUSTES = {
   // vacía, no se envía nada: el JSON se ve en la consola del navegador.
   sheetsUrl: '',
 
-  // Formulario del CRM. El botón "Enviar a Dropi Claus" lo abre en otra
-  // pestaña. Mientras esté vacío, el botón avisa que falta el enlace.
-  formularioUrl: '',
+  // Formulario del CRM. El botón "¡Los quiero!" de la pantalla de regalos
+  // lo abre en otra pestaña. Si queda vacío, el botón avisa que falta el enlace.
+  formularioUrl: 'https://link.dropi.co/widget/form/mwyuIyOecCFvGe86Cyp2?lc_qr_id=NVxuQloY6lh2',
 
   // Texto que acompaña la imagen al compartir la carta.
   textoCompartir: 'Le escribí a Dropi Claus en el Stand de los Deseos 🎅🧡',
@@ -70,11 +70,9 @@ const TEXTOS = {
 
   regalosTitulo: 'Tus 3 regalos de Navidad',
   regalosTexto: 'Por escribirle a Dropi Claus en el Stand de los Deseos, esto es para ti:',
+  // Texto debajo de los regalos, antes del botón que abre el formulario.
+  regalosEntrega: 'Como en cada Navidad, los regalos llegan a casa. Déjanos tus datos y el equipo de Marcas te los entrega.',
   regalosBoton: '¡Los quiero!',
-
-  formularioTitulo: '¿Dónde te dejo tus regalos?',
-  formularioTexto: 'Como en cada Navidad, los regalos llegan a casa. Déjanos tus datos y el equipo de Marcas te los entrega.',
-  formularioBoton: 'Enviar a Dropi Claus',
   formularioFalta: 'Todavía falta conectar el formulario. Avísale al equipo del stand.',
 
   confirmacionTitulo: '¡Tus regalos van en camino!',
