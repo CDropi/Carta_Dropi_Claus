@@ -53,7 +53,7 @@ strong{font-weight:700;}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;}
 .papel :focus-visible{outline-color:var(--naranja);}
 
-#app{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;}
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;}
 .pantalla{
   flex:1;min-height:0;
   display:flex;flex-direction:column;align-items:center;
@@ -115,8 +115,44 @@ strong{font-weight:700;}
 
 /* ============ 1 · Portada ============ */
 .logo-stand{display:block;width:min(62vw,240px);height:auto;}
-.titulo--portada{margin-top:clamp(18px,4vh,34px);font-size:clamp(40px,12vw,54px);max-width:340px;}
-.codi--portada{max-height:min(24vh,210px);margin:clamp(14px,3vh,26px) 0;}
+/* Fondo propio: degradado naranja + isotipo gigante y tenue detrás. */
+body.app--portada{
+  background-color:#E9500F;
+  background-image:radial-gradient(130% 85% at 50% 18%, #F7782C 0%, #EE5612 48%, #D2380B 100%);
+  background-size:auto;
+}
+body.app--portada::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('../media/Isotipo_Gigante.png') no-repeat 46% 44% / min(165vw, 760px) auto;
+  opacity:.09;
+}
+/* Todo el bloque se centra en el alto de la pantalla y las medidas
+   crecen o se encogen con el alto del celular (vh), para que se vea
+   completo y equilibrado de un iPhone SE a un celular grande. */
+.pantalla--portada{position:relative;z-index:1;justify-content:center;padding-top:20px;padding-bottom:20px;}
+.pantalla--portada .grupo-centrado{margin:auto 0;}
+.portada-titulo{margin:0;display:flex;flex-direction:column;align-items:center;}
+.titulo--portada{font-size:clamp(40px,7.4vh,68px);line-height:1;}
+.portada-logo{display:block;width:min(78vw,34vh,320px);height:auto;margin-top:clamp(2px,.8vh,8px);}
+.portada-sub{margin:clamp(16px,3.6vh,34px) 0 0;max-width:300px;text-wrap:balance;font-weight:700;font-size:clamp(14px,2vh,17px);line-height:1.45;}
+.portada-etiqueta{margin:2px 0 clamp(10px,1.8vh,16px);font-weight:400;font-size:clamp(14px,1.9vh,16px);}
+/* Misma forma de antes (píldora con borde fino); colores de la referencia. */
+.campo.campo--portada{
+  border-color:#fff;background:#FF9A3C;color:#fff;
+  box-shadow:0 8px 20px rgba(90,20,0,.22);
+}
+.campo.campo--portada::placeholder{color:#fff;opacity:.95;font-weight:600;}
+.campo.campo--portada:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 8px 20px rgba(90,20,0,.22);}
+.btn--titila{
+  background:#000;margin-top:clamp(4px,1.2vh,12px) !important;
+  animation:titilar 1.1s ease-in-out infinite;
+}
+/* Halo que se enciende y se apaga: indica que este es el botón a tocar. */
+@keyframes titilar{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,184,130,0),0 10px 24px rgba(60,15,0,.3);background:#000;}
+  50%{box-shadow:0 0 0 7px rgba(255,184,130,.6),0 10px 24px rgba(60,15,0,.3);background:#2B1205;}
+}
+
 .formulario-nombre{width:100%;display:flex;flex-direction:column;align-items:center;}
 .etiqueta{font-weight:600;font-size:15px;margin-bottom:10px;}
 .campo{
@@ -286,6 +322,7 @@ strong{font-weight:700;}
 
 @media (prefers-reduced-motion: reduce){
   .anima-entrada,.anima-carta,.renglon--nuevo span,.cursor{animation:none;}
+  .btn--titila{animation:none;box-shadow:0 0 0 5px rgba(255,184,130,.6);}
   .sobre,.sobre-carta,.sobre-solapa,.sobre-sello{animation:none;}
   .sobre-solapa{transform:none;z-index:4;}
   .sobre-carta{transform:none;}

@@ -45,6 +45,9 @@ function opcionDe(idPregunta) {
 
 function mostrar(html, clase = '') {
   app.className = clase;
+  // La clase también va en <body>, para que el fondo de cada pantalla
+  // cubra toda la ventana (p. ej. el degradado de la portada).
+  document.body.className = clase;
   app.innerHTML = html;
   window.scrollTo(0, 0);
   const p = app.querySelector('.pantalla');
@@ -57,19 +60,20 @@ function pantallaPortada() {
   mostrar(`
     <section class="pantalla pantalla--portada">
       <div class="grupo-centrado">
-        <img class="logo-stand" src="${IMG.logoStand}" alt="Stand de los Deseos by Dropi">
-        <h1 class="titulo titulo--portada">${texto(TEXTOS.portadaTitulo)}</h1>
-        <p class="subtitulo">${texto(TEXTOS.portadaSubtitulo)}</p>
-        <img class="codi codi--portada" src="${IMG.codiPortada}" alt="">
+        <h1 class="portada-titulo">
+          <span class="titulo titulo--portada">${texto(TEXTOS.portadaTitulo)}</span>
+          <img class="portada-logo" src="${IMG.logoClausBlanco}" alt="Dropi Claus">
+        </h1>
         <form class="formulario-nombre" novalidate>
-          <label class="etiqueta" for="nombre">${texto(TEXTOS.portadaCampo)}</label>
-          <input class="campo" id="nombre" name="nombre" type="text" maxlength="60" autocomplete="name"
+          <p class="portada-sub">${texto(TEXTOS.portadaSubtitulo)}</p>
+          <label class="portada-etiqueta" for="nombre">${texto(TEXTOS.portadaCampo)}</label>
+          <input class="campo campo--portada" id="nombre" name="nombre" type="text" maxlength="60" autocomplete="name"
             placeholder="${escapar(TEXTOS.portadaPlaceholder)}" value="${escapar(estado.nombre)}">
           <p class="error" id="error-nombre" role="alert"></p>
-          <button class="btn" type="submit">${texto(TEXTOS.portadaBoton)}</button>
+          <button class="btn btn--titila" type="submit">${texto(TEXTOS.portadaBoton)}</button>
         </form>
       </div>
-    </section>`);
+    </section>`, 'app--portada');
 
   const input = app.querySelector('#nombre');
   const error = app.querySelector('#error-nombre');

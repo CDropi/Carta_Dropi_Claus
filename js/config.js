@@ -13,7 +13,7 @@ const AJUSTES = {
   // URL de la app web de Google Apps Script que guarda cada carta en el
   // Google Sheets (ver apps-script/Codigo.gs y el README). Mientras esté
   // vacía, no se envía nada: el JSON se ve en la consola del navegador.
-  sheetsUrl: '',
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbxJmq1IwRnu9DdYa2DH15tL8yzEmjLQpq_SNXxWomZuiSzSfBZcVNjojjMaobHt-ta2/exec',
 
   // Formulario del CRM. El botón "¡Los quiero!" de la pantalla de regalos
   // lo abre en otra pestaña. Si queda vacío, el botón avisa que falta el enlace.
@@ -32,7 +32,9 @@ const IMG = {
   logoClaus: 'media/Logo_Dropi_Claus.png',       // blanco, para el fondo naranja
   logoClausNaranja: 'media/Logo_Dropi_Claus_Naranja.png', // "Para: Dropi Claus", encabeza la carta que se escribe
   logoClausFirma: 'media/Logo_Dropi_Claus_Firma.png',     // "dropi Claus" sin "Para:", firma la respuesta
-  codiPortada: 'media/Codi_Doctor.webp',
+  logoClausBlanco: 'media/Logo_Dropi_Claus_Blanco.png',   // "dropi Claus" en blanco, título de la portada
+  // El isotipo gigante del fondo de la portada está en css/estilos.css
+  // (media/Isotipo_Gigante.png).
   codiInstrucciones: 'media/Codi_Examinando.webp',
   codiPreguntas: 'media/Codi_Diagnostico.webp',
   codiCarta: 'media/Codi_Perfecto.webp',
@@ -42,7 +44,7 @@ const IMG = {
 
 /* ---- Copys de cada pantalla ---- */
 const TEXTOS = {
-  portadaTitulo: 'Escríbele a Dropi Claus',
+  portadaTitulo: 'Carta a:',                       // va encima del logo "dropi Claus"
   portadaSubtitulo: 'Cuéntale tu sueño para 2027 y recibe tus regalos.',
   portadaCampo: '¿Cómo te llamas?',
   portadaPlaceholder: 'Tu nombre y apellido',
