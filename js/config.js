@@ -13,7 +13,7 @@ const AJUSTES = {
   // URL de la app web de Google Apps Script que guarda cada carta en el
   // Google Sheets (ver apps-script/Codigo.gs y el README). Mientras esté
   // vacía, no se envía nada: el JSON se ve en la consola del navegador.
-  sheetsUrl: '',
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbxJmq1IwRnu9DdYa2DH15tL8yzEmjLQpq_SNXxWomZuiSzSfBZcVNjojjMaobHt-ta2/exec',
 
   // Formulario del CRM. El botón "¡Los quiero!" de la pantalla de regalos
   // lo abre en otra pestaña. Si queda vacío, el botón avisa que falta el enlace.
