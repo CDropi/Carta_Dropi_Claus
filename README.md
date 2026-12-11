@@ -8,12 +8,11 @@ App web estática (HTML, CSS y JavaScript) para la feria La Plaza de WEIN. No ne
 - `js/config.js`: **todo lo editable**: enlaces, imágenes, copys, preguntas, soluciones, regalos fijos.
 - `js/app.js`: pantallas, cálculo de los regalos, envío a Google Sheets e imagen para historias.
 - `apps-script/Codigo.gs`: código que se pega en el Google Sheets para recibir las cartas.
-- `media/`: logos, Codi e isotipos. `fonts/`: Montserrat.
+- `media/`: logos, fondos ilustrados, Codi e isotipos. `fonts/`: Montserrat.
 
 ## Antes de publicar
 1. **Google Sheets**: sigue las instrucciones al inicio de `apps-script/Codigo.gs` y pega la URL `/exec` en `AJUSTES.sheetsUrl`.
-2. **Formulario del CRM**: pega el enlace en `AJUSTES.formularioUrl`.
-3. **Codi Papá Noel**: cuando lleguen los PNG, cámbialos en `IMG` (hoy están los de Codi doctor).
+2. **Formulario del CRM**: ya está en `AJUSTES.formularioUrl`; cámbialo ahí si cambia.
 
 Mientras `sheetsUrl` esté vacío no se guarda nada: el JSON que se enviaría se ve en la consola del navegador (F12 → Console).
 

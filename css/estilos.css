@@ -1,0 +1,465 @@
+/* ============================================================
+   Carta a Dropi Claus — estilos
+   Archivo: css/estilos.css
+   Misma línea de la primera app de Diagnóstico: naranja con damero,
+   botón píldora oscuro y Codi. Títulos en Anton (mayúsculas) y textos
+   en Montserrat. La carta es una hoja de papel crema con renglones.
+   ============================================================ */
+
+/* Montserrat Light y Bold van en fonts/; 400–600 llegan de Google Fonts
+   junto con Anton (ver index.html). */
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+:root{
+  --naranja:#F44F0D;
+  --naranja-logo:#ED6F1D;
+  --pildora:#242424;
+  --pildora-hover:#333;
+  --papel:#FFF8EE;
+  --tinta:#2B1810;
+  --tinta-suave:#7A5A48;
+  --renglon:rgba(237,111,29,.16);
+  --blanco:#FFFFFF;
+  --f-titulo:'Anton','Impact','Arial Narrow',sans-serif;
+  --f-texto:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;}
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--naranja);}
+body{
+  height:100%;
+  margin:0;
+  font-family:var(--f-texto);
+  font-weight:400;
+  color:#fff;
+  background-color:var(--naranja);
+  /* Damero casi imperceptible, igual que en la app de Diagnóstico. */
+  background-image:conic-gradient(from 0deg at 50% 50%,
+    rgba(255,255,255,.03) 0 25%, transparent 0 50%,
+    rgba(255,255,255,.03) 0 75%, transparent 0);
+  background-size:68px 68px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;}
+button,input{font-family:inherit;}
+strong{font-weight:700;}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.papel :focus-visible{outline-color:var(--naranja);}
+
+#app{height:100%;height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;}
+.pantalla{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:16px 22px 26px;
+  overflow-y:auto;overflow-x:hidden;
+}
+.grupo-centrado{width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;}
+
+/* ---- Barra superior ---- */
+.btn-circulo{
+  flex-shrink:0;width:40px;height:40px;padding:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06));
+}
+.btn-circulo img{width:17px;height:17px;}
+.btn-circulo:hover{background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.1));}
+
+/* ---- Tipografía ---- */
+.titulo{
+  margin:0;font-family:var(--f-titulo);font-weight:400;
+  text-transform:uppercase;line-height:1.08;letter-spacing:.01em;text-align:center;
+  overflow-wrap:anywhere;
+}
+.parrafo{margin:12px 0 0;max-width:320px;text-align:center;font-size:15px;line-height:1.55;}
+.parrafo strong{font-weight:700;}
+.nota{margin:0 0 12px;font-size:13px;opacity:.9;}
+
+/* ---- Botón píldora oscuro ---- */
+.btn{
+  flex-shrink:0;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:220px;min-height:52px;padding:14px 30px;
+  border:none;border-radius:999px;
+  background:var(--pildora);color:#fff;
+  font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 10px 24px rgba(60,15,0,.3);
+  transition:background .15s ease,transform .15s ease;
+}
+.btn:hover{background:var(--pildora-hover);}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.6;cursor:default;}
+.enlace{
+  display:inline-block;margin-top:14px;padding:6px 10px;border:none;background:none;color:#fff;
+  font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+.error{min-height:18px;margin:6px 0 0;font-size:13px;font-weight:600;color:#fff;}
+.aviso{min-height:18px;margin:14px 0 10px;font-size:13px;font-weight:600;}
+
+/* ---- Codi ---- */
+.codi{display:block;width:auto;height:auto;}
+
+/* ============ 1 · Portada ============ */
+/* Fondo propio: degradado naranja + isotipo gigante y tenue detrás. */
+/* El degradado y el isotipo gigante también van en enviando y la carta. */
+body.app--portada,body.app--degradado{
+  background-color:#E9500F;
+  background-image:radial-gradient(130% 85% at 50% 18%, #F7782C 0%, #EE5612 48%, #D2380B 100%);
+  background-size:auto;
+}
+body.app--portada::before,body.app--degradado::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('../media/Isotipo_Gigante.png') no-repeat 46% 44% / min(165vw, 760px) auto;
+  opacity:.09;
+}
+/* Todo el bloque se centra en el alto de la pantalla y las medidas
+   crecen o se encogen con el alto del celular (vh), para que se vea
+   completo y equilibrado de un iPhone SE a un celular grande. */
+.pantalla--portada{position:relative;z-index:1;justify-content:center;padding-top:20px;padding-bottom:20px;}
+.pantalla--portada .grupo-centrado{margin:auto 0;}
+.portada-titulo{margin:0;display:flex;flex-direction:column;align-items:center;}
+.titulo--portada{font-size:clamp(40px,7.4vh,68px);line-height:1;}
+.portada-logo{display:block;width:min(78vw,34vh,320px);height:auto;margin-top:clamp(2px,.8vh,8px);}
+.portada-sub{margin:clamp(18px,3.4vh,30px) 0 0;max-width:300px;text-wrap:balance;font-weight:700;font-size:clamp(14px,2vh,17px);line-height:1.45;}
+/* "¿Cómo te llamas?" va pegado al campo y separado del subtítulo. */
+.portada-etiqueta{margin:clamp(28px,5.4vh,52px) 0 8px;font-weight:400;font-size:clamp(14px,1.9vh,16px);}
+/* Misma forma de antes (píldora con borde fino); colores de la referencia. */
+.campo.campo--portada{
+  border-color:#fff;background:#FF9A3C;color:#fff;
+  box-shadow:0 8px 20px rgba(90,20,0,.22);
+}
+.campo.campo--portada::placeholder{color:#fff;opacity:.95;font-weight:600;}
+.campo.campo--portada:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 8px 20px rgba(90,20,0,.22);}
+.btn--titila{
+  background:#000;margin-top:clamp(16px,3.6vh,36px) !important;
+  animation:titilar 1.1s ease-in-out infinite;
+}
+/* Halo que se enciende y se apaga: indica que este es el botón a tocar. */
+@keyframes titilar{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,184,130,0),0 10px 24px rgba(60,15,0,.3);background:#000;}
+  50%{box-shadow:0 0 0 7px rgba(255,184,130,.6),0 10px 24px rgba(60,15,0,.3);background:#2B1205;}
+}
+
+.formulario-nombre{width:100%;display:flex;flex-direction:column;align-items:center;}
+.campo{
+  width:100%;max-width:320px;padding:14px 20px;border-radius:999px;
+  border:2px solid transparent;background:#fff;color:var(--tinta);
+  font-size:16px;font-weight:600;text-align:center;
+  box-shadow:0 8px 20px rgba(60,15,0,.18);
+}
+.campo::placeholder{color:#a8948a;font-weight:500;}
+.campo:focus{outline:none;border-color:var(--pildora);}
+.formulario-nombre .btn{margin-top:8px;}
+
+/* ============ 2 · Instrucciones ============ */
+.escena{flex:1 1 0;min-height:140px;width:100%;display:flex;align-items:center;justify-content:center;padding:16px 0;}
+/* Saludo con ilustración (IMG.fondoInstrucciones, 9:16): cubre toda la
+   pantalla. En celulares más altos que 9:16 se recortan un poco los lados
+   del arco; en los más bajos, la parte de abajo (naranja liso). */
+body.app--saludo{background:#FF7022;}
+.pantalla.con-fondo{
+  background-color:#FF7022;background-repeat:no-repeat;
+  background-position:center top;background-size:cover;
+}
+.con-fondo .titulo--saludo,.con-fondo .parrafo--saludo{text-shadow:0 2px 12px rgba(150,40,0,.28);}
+.pantalla--instrucciones{padding-top:clamp(18px,3.2vh,30px);}
+.logo-saludo{
+  display:block;
+  margin-top: 60px;
+  /* width:min(42vw,170px); */
+  width:min(34vw,136px);
+  height:auto;
+  flex-shrink:0;
+}
+
+.titulo--saludo{
+  margin-top:clamp(16px,3.4vh,30px);
+  /* font-size:clamp(44px,7.4vh,64px); */
+  font-size:clamp(36px,6vh,52px);
+  line-height:1;
+  /* Una sola línea: app.js reduce la letra si el nombre es largo. */
+  width:100%;
+  white-space:nowrap;
+}
+
+/* Los cortes de línea los define el texto (\n en config.js). */
+.parrafo--saludo{margin-top:clamp(10px,1.8vh,16px);max-width:100%;font-size:clamp(13.5px,1.9vh,16px);line-height:1.5;}
+.escena--saludo{align-items:flex-end;padding:clamp(8px,2vh,20px) 0 clamp(10px,2vh,18px);}
+.nota--saludo{margin:0 0 clamp(10px,1.6vh,14px);font-weight:700;font-size:13px;opacity:1;}
+.btn--negro{background:#000;}
+.btn--negro:hover{background:#1c1c1c;}
+
+/* ============ Papel (carta) ============ */
+.papel{
+  position:relative;width:100%;
+  background-color:var(--papel);color:var(--tinta);
+  border-radius:22px;
+  box-shadow:0 16px 36px rgba(80,20,0,.28);
+}
+
+/* ============ 3 · Preguntas ============ */
+/* Naranja liso (el mismo de las ilustraciones). Carta blanca con
+   "De: / Para:", renglones y Codi con chispitas; debajo la barra con el
+   sobre y las opciones. Las medidas usan vh para caber en celulares bajos. */
+body.app--preguntas,body.app--naranja{background:#FF7022;}
+/* El fondo de regalos termina en un naranja más apagado: se rellena con ese tono. */
+body.app--regalos,.pantalla--regalos.con-fondo{background-color:#E68951;}
+.pantalla--pregunta{position:relative;justify-content:center;padding-top:clamp(10px,2.4vh,30px);padding-bottom:16px;}
+.btn-atras{position:absolute;top:14px;left:16px;z-index:2;}
+.logo-pregunta{display:block;width:min(30vw,124px);height:auto;flex-shrink:0;}
+
+.carta{
+  position:relative;flex-shrink:0;width:100%;max-width:300px;
+  margin-top:clamp(10px,2.6vh,26px);
+  padding:clamp(10px,1.8vh,18px) 18px 0;
+  background:#fff;color:var(--tinta);border-radius:12px;
+  box-shadow:0 14px 30px rgba(120,35,0,.22);
+  --alto-carta:clamp(170px,calc(41vh - 46px),350px);
+  height:var(--alto-carta);
+  /* overflow visible: Codi sale un poco por el borde de abajo. */
+  display:flex;flex-direction:column;overflow:visible;
+}
+.carta-cabecera{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
+.carta-de{
+  margin:0;min-width:0;font-family:var(--f-titulo);text-transform:uppercase;
+  font-size:clamp(20px,3.3vh,27px);line-height:1;color:var(--naranja);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px;
+}
+.carta-para{
+  flex-shrink:0;display:block;height:clamp(34px,5.6vh,48px);width:auto;
+  padding-bottom:4px;border-bottom:2px solid var(--naranja);
+}
+.renglones{list-style:none;margin:clamp(4px,1vh,10px) 0 0;padding:0;}
+.renglon{
+  height:clamp(18px,3vh,27px);border-bottom:1.5px solid #9A9A9A;
+  display:flex;align-items:flex-end;padding-bottom:2px;
+  font-size:clamp(10.5px,1.5vh,12.5px);font-weight:500;color:var(--tinta);
+  overflow:hidden;
+}
+.renglon span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.renglon--nuevo span{animation:escribir .45s steps(24,end) both;}
+@keyframes escribir{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}
+.cursor{display:block;width:2px;height:13px;background:var(--naranja);animation:parpadeo 1s steps(1) infinite;}
+@keyframes parpadeo{50%{opacity:0;}}
+/* Codi ocupa el espacio que queda en la carta, apoyado abajo. */
+/* Codi centrado sobre el borde de abajo de la carta, como recostado:
+   36 % del ancho de la carta y sale unos px por debajo. En celulares bajos
+   se limita con el alto de la carta para no tapar los renglones. */
+.carta-codi{
+  position:absolute;left:50%;bottom:-5px;z-index:2;
+  width:min(36%, calc(var(--alto-carta) * .37));height:auto;
+  transform:translateX(-50%);
+}
+
+.contador{margin:calc(clamp(8px,1.8vh,18px) + 6px) 0 0;font-family:var(--f-titulo);font-size:clamp(15px,2.2vh,18px);letter-spacing:.02em;}
+.progreso{position:relative;width:100%;max-width:228px;margin-top:8px;flex-shrink:0;}
+.progreso-carril{height:24px;padding:5px;border-radius:999px;background:#fff;}
+.progreso-relleno{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--naranja) 0%,var(--naranja) 100%) left/100% 100% no-repeat,#A8A8A8;
+  background-size:100% 100%;transition:width .45s ease;
+}
+/* El carril gris va detrás del relleno naranja. */
+.progreso-carril{position:relative;}
+.progreso-carril::before{content:"";position:absolute;inset:5px;border-radius:999px;background:#A8A8A8;}
+.progreso-relleno{position:relative;background:var(--naranja);}
+.progreso-pista{position:absolute;left:5px;right:5px;top:0;bottom:0;pointer-events:none;}
+.progreso-marca{position:absolute;top:50%;width:44px;transform:translate(-50%,-50%) rotate(-10deg);transition:left .45s ease;}
+.progreso-sobre{display:block;width:44px;height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));}
+
+.pregunta{width:100%;margin-top:clamp(8px,2vh,22px);display:flex;flex-direction:column;align-items:center;text-align:center;}
+.pregunta-texto{margin:0;font-weight:300;font-size:clamp(13px,1.8vh,15px);line-height:1.35;max-width:320px;}
+.pregunta-ayuda{margin:2px 0 0;font-weight:700;font-size:clamp(11.5px,1.7vh,14px);}
+.opciones{width:100%;max-width:280px;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,13px);margin-top:clamp(10px,2vh,20px);}
+.opcion{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:clamp(36px,5vh,46px);padding:6px 14px;border-radius:10px;
+  border:2px solid transparent;background:#fff;color:var(--tinta);
+  font-size:clamp(13px,1.8vh,15px);font-weight:600;line-height:1.25;text-align:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+@media (hover:hover){.opcion:hover{border-color:var(--pildora);}}
+.opcion:active{transform:scale(.98);}
+.opcion[aria-pressed="true"]{background:var(--pildora);color:#fff;}
+
+@keyframes entrar{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.anima-entrada{animation:entrar .32s ease both;}
+
+/* ============ 4 · Enviando ============ */
+body.app--degradado .pantalla{position:relative;z-index:1;}
+.logo-para{display:block;width:min(46vw,180px);height:auto;flex-shrink:0;margin-top:clamp(6px,2vh,20px);}
+.logo-para--stand{width:min(38vw,150px);}
+.pantalla--enviando{overflow:hidden;}
+.enviando-centro{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:34px;}
+.sobre-escena{width:240px;height:240px;display:flex;align-items:flex-end;justify-content:center;perspective:600px;}
+/* Sobre de 200x130. Capas, de atrás hacia adelante: fondo, solapa
+   abierta, carta, bolsillo frontal; al cerrarse, la solapa pasa al frente. */
+.sobre{position:relative;width:200px;height:130px;animation:volar 2.3s ease-in forwards;}
+.sobre-fondo{position:absolute;inset:0;border-radius:8px;background:#F7C9A6;z-index:0;}
+.sobre-carta{
+  position:absolute;left:16px;right:16px;bottom:8px;height:112px;z-index:2;
+  border-radius:6px;background:var(--papel);padding:16px 14px 0;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 2px 6px rgba(80,20,0,.15);
+  transform:translateY(-88px);
+  animation:entrarCarta .7s .15s ease-in-out forwards;
+}
+.sobre-carta span{display:block;height:3px;border-radius:2px;background:rgba(237,111,29,.22);}
+.sobre-carta span:first-child{width:45%;background:rgba(237,111,29,.55);}
+.sobre-frente{
+  position:absolute;inset:0;z-index:3;border-radius:0 0 8px 8px;
+  background:#FFE3CF;
+  clip-path:polygon(0 30%,50% 72%,100% 30%,100% 100%,0 100%);
+}
+.sobre-solapa{
+  position:absolute;left:0;right:0;top:0;height:82px;z-index:1;
+  background:#FFD3B2;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;transform:rotateX(180deg);
+  animation:cerrar .4s .9s ease-in-out forwards;
+}
+.sobre-sello{
+  position:absolute;left:50%;top:62px;width:28px;height:28px;margin-left:-14px;border-radius:50%;
+  background:var(--naranja);box-shadow:0 0 0 3px #FFD3B2;opacity:0;z-index:5;
+  animation:sellar .2s 1.3s ease-out forwards;
+}
+@keyframes entrarCarta{to{transform:translateY(0);}}
+@keyframes cerrar{0%{z-index:4;transform:rotateX(180deg);}100%{z-index:4;transform:rotateX(0deg);}}
+@keyframes sellar{from{opacity:0;transform:scale(1.6);}to{opacity:1;transform:scale(1);}}
+@keyframes volar{
+  0%,64%{transform:none;opacity:1;}
+  100%{transform:translate(170px,-360px) rotate(-16deg) scale(.45);opacity:0;}
+}
+.enviando-texto{margin:0;max-width:280px;text-align:center;font-weight:700;font-size:17px;line-height:1.45;}
+
+/* ============ 5 · Carta ============ */
+.pantalla--carta{padding-bottom:0;}
+.titulo--carta{margin-top:18px;font-size:clamp(36px,11vw,46px);}
+.papel--carta{
+  margin-top:18px;padding:26px 22px 30px;
+  font-size:15px;line-height:1.6;
+}
+.papel--carta p{margin:0 0 14px;}
+.papel--carta strong{color:var(--naranja-logo);}
+.carta-saludo{font-weight:700;font-size:17px;}
+.anima-carta{animation:desdoblar .6s ease both;}
+@keyframes desdoblar{from{opacity:0;transform:translateY(18px) scaleY(.94);transform-origin:top;}to{opacity:1;transform:none;}}
+
+.soluciones{list-style:none;margin:4px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px;}
+.solucion{
+  position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;
+  padding:14px 14px 14px 12px;border-radius:16px;
+  background:#fff;border:1.5px solid rgba(237,111,29,.22);
+}
+.solucion-iso{width:52px;height:52px;border-radius:14px;background:#fff;padding:3px;box-shadow:0 0 0 1px rgba(0,0,0,.06);}
+.papel--carta .solucion p{margin:0;}
+.solucion-titulo{font-weight:700;font-size:15px;line-height:1.3;}
+.solucion-nombre{font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--naranja-logo);margin-top:2px !important;}
+.solucion-texto{font-size:13px;line-height:1.5;color:var(--tinta-suave);margin-top:6px !important;}
+.carta-cierre{font-weight:700;}
+/* "Con cariño (y mucho naranja)," en una sola línea; solo el logo de la
+   firma deja espacio a Codi, que asoma por la esquina. */
+.firma{padding-right:0;position:relative;z-index:3;}
+.firma p{white-space:nowrap;font-size:clamp(13px,3.9vw,15px);}
+.firma-logo{max-width:calc(100% - 120px);}
+.firma p{margin:0 !important;}
+.firma-logo{display:block;width:170px;height:auto;margin-top:6px;}
+/* Codi Dropi Claus asoma por la esquina de abajo de la carta (la imagen
+   viene cortada abajo y a la derecha, así que se apoya en esa esquina). */
+.papel--carta{overflow:hidden;flex-shrink:0;}
+.codi--carta{position:absolute;right:0;bottom:0;height:clamp(120px,17vh,150px);}
+.btn--fijo{
+  position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  margin:22px 0 18px;
+}
+
+/* ============ 6 · Regalos ============ */
+/* Fondo ilustrado (IMG.fondoRegalos) o naranja liso. El título va en dos
+   tamaños y las 3 tarjetas se abren en abanico sobre la ilustración. */
+.pantalla--regalos,.pantalla--confirmacion{padding-top:clamp(14px,3vh,34px);}
+.logo-seccion{display:block;width:min(30vw,120px);height:auto;flex-shrink:0;}
+/* Título en un solo bloque: las dos líneas pegadas. */
+.titulo--regalos{margin-top:clamp(8px,1.6vh,16px);display:flex;flex-direction:column;align-items:center;line-height:.86;}
+.titulo--regalos span{display:block;white-space:nowrap;}
+.titulo--regalos .titulo-linea2{margin-top:.04em;}
+.titulo-linea1{font-size:clamp(24px,3.9vh,34px);}
+.titulo-linea2{font-size:clamp(42px,7.2vh,62px);}
+.parrafo--regalos{margin-top:clamp(6px,1.1vh,10px);max-width:300px;font-weight:400;font-size:clamp(13.5px,1.9vh,16px);line-height:1.4;text-wrap:balance;}
+.con-fondo .titulo,.con-fondo .parrafo{text-shadow:0 2px 12px rgba(150,40,0,.3);}
+/* Este espacio deja ver la ilustración (Codi en el arco): las tarjetas
+   quedan abajo, sobre el piso, sin taparlo. */
+.regalos-escena{flex:1 1 0;min-height:40px;width:100%;display:flex;align-items:flex-end;justify-content:center;}
+
+/* Las 3 tarjetas miden exactamente lo mismo: mismo ancho y, con
+   align-items:stretch, el mismo alto (el de la más larga). */
+.tarjetas{
+  list-style:none;margin:0;padding:0;width:100%;flex-shrink:0;
+  display:flex;justify-content:center;align-items:stretch;
+}
+.tarjeta{
+  position:relative;flex:0 0 auto;width:min(31vw,122px);
+  margin:0 -4px;padding:6px 6px 9px;border-radius:14px;
+  background:#fff;color:var(--tinta);text-align:center;
+  box-shadow:0 12px 26px rgba(90,25,0,.28);
+  display:flex;flex-direction:column;align-items:center;
+}
+.tarjeta--1{transform:translateX(-6px) rotate(-7deg) translateY(10px);z-index:1;}
+.tarjeta--2{z-index:3;transform:translateY(-6px);}
+.tarjeta--3{transform:translateX(6px) rotate(7deg) translateY(10px);z-index:2;}
+.tarjeta-icono{
+  width:100%;flex-shrink:0;height:clamp(30px,4.4vh,40px);border-radius:9px;background:var(--naranja);
+  display:flex;align-items:center;justify-content:center;
+}
+.tarjeta-icono svg{height:72%;width:auto;}
+/* Jerarquía: título en negrilla, cifra destacada más grande, descripción
+   pequeña y normal; la raya o la letra pequeña quedan siempre abajo. */
+.tarjeta-titulo{margin:6px 0 0;font-weight:700;font-size:clamp(10px,1.4vh,11.5px);line-height:1.15;}
+.tarjeta-destacado{display:block;font-weight:800;font-size:clamp(16px,2.3vh,20px);line-height:1;letter-spacing:-.01em;}
+.tarjeta-texto{margin:4px 0 0;font-weight:400;font-size:clamp(8px,1.12vh,9.5px);line-height:1.28;color:#4A3A33;}
+.tarjeta--1 .tarjeta-texto{font-size:clamp(7px,.98vh,8.5px);}
+.tarjeta-raya{display:block;width:24px;height:3px;border-radius:2px;background:var(--naranja);margin-top:auto;padding-top:0;transform:translateY(2px);}
+.tarjeta-texto + .tarjeta-raya{margin-top:auto;}
+.tarjeta-letra{margin:auto 0 0;padding:3px 5px;border-radius:999px;background:#FFE3CF;color:var(--naranja);font-weight:700;font-size:clamp(6.5px,.9vh,7.5px);line-height:1.2;}
+.tarjeta-texto{margin-bottom:7px;}
+
+.parrafo--entrega{margin:clamp(18px,3vh,28px) 0 0;max-width:290px;font-weight:500;font-size:clamp(13px,1.8vh,15px);line-height:1.45;text-wrap:balance;}
+.pantalla--regalos .error{margin:4px 0 6px;}
+.pantalla--regalos .btn,.pantalla--confirmacion .btn{flex-shrink:0;}
+
+/* ============ 7 · Confirmación ============ */
+.titulo--confirmacion{margin-top:clamp(16px,3.4vh,34px);text-transform:none;font-size:clamp(38px,6.2vh,54px);line-height:1.02;}
+.parrafo--confirmacion{margin-top:clamp(10px,1.8vh,16px);max-width:300px;font-weight:400;font-size:clamp(13.5px,1.85vh,15.5px);line-height:1.45;text-wrap:balance;}
+.confirmacion-escena{flex:1 1 0;min-height:60px;width:100%;display:flex;align-items:center;justify-content:center;}
+.pantalla--confirmacion .aviso{margin:6px 0;min-height:16px;}
+.pantalla--confirmacion .enlace{margin-top:8px;text-shadow:0 1px 6px rgba(120,30,0,.45);}
+
+@media (prefers-reduced-motion: reduce){
+  .anima-entrada,.anima-carta,.renglon--nuevo span,.cursor{animation:none;}
+  .btn--titila{animation:none;box-shadow:0 0 0 5px rgba(255,184,130,.6);}
+  .sobre,.sobre-carta,.sobre-solapa,.sobre-sello{animation:none;}
+  .sobre-solapa{transform:none;z-index:4;}
+  .sobre-carta{transform:none;}
+  .sobre-sello{opacity:1;}
+  .opcion,.btn{transition:none;}
+}
+@media (max-height:600px){
+  .tarjeta-texto{display:none;}
+  /* Celulares muy bajos (iPhone SE): la carta y Codi un poco más compactos. */
+  .carta{--alto-carta:172px;}
+  .contador{margin-top:12px;}
+  .pantalla--pregunta{padding-bottom:10px;}
+}
+
+/* Celulares angostos: Dropi Claus un poco más pequeño para que no toque la despedida. */
+@media (max-width:360px){.codi--carta{height:100px;}}
