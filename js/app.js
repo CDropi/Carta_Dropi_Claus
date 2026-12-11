@@ -392,6 +392,7 @@ function pantallaRegalos() {
             <p class="tarjeta-titulo">${r.destacado ? `<span class="tarjeta-destacado">${escapar(r.destacado)}</span>` : ''}${escapar(r.titulo)}</p>
             <p class="tarjeta-texto">${escapar(r.texto)}</p>
             ${r.letraPequena ? `<p class="tarjeta-letra">${escapar(r.letraPequena)}</p>` : '<span class="tarjeta-raya" aria-hidden="true"></span>'}
+            ${r.tyc ? `<span class="tarjeta-tyc">${escapar(r.tyc)}</span>` : ''}
           </li>`).join('')}
       </ol>
       <p class="parrafo parrafo--entrega">${texto(TEXTOS.regalosEntrega)}</p>

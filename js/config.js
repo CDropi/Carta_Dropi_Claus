@@ -114,11 +114,13 @@ const SOLUCIONES = {
 
 /* ---- Regalos (los únicos que se entregan; pantalla después de la carta) ----
    icono: 'envios', 'marcas' o 'ecosistema' (dibujos en app.js).
-   destacado: texto grande opcional antes del título. */
+   destacado: texto grande opcional antes del título.
+   tyc: nota mínima opcional al pie de la tarjeta (ej. 'Aplican TyC'). */
 const REGALOS_FIJOS = [
   { icono: 'envios', destacado: '$100.000', titulo: 'para tus primeros envíos',
     texto: 'Actívate en Dropi en diciembre y estrena tu marca con envíos por nuestra cuenta.',
-    letraPequena: '*Válido hasta el 15 de enero de 2027.' },
+    letraPequena: '*Válido hasta el 15 de enero de 2027.',
+    tyc: 'Aplican TyC' },
   { icono: 'marcas', titulo: 'Acompañamiento del equipo de Marcas',
     texto: 'Expertos de Dropi te acompañan para lanzar y hacer crecer tu marca.' },
   { icono: 'ecosistema', titulo: 'Un ecosistema 360 para tu negocio',
