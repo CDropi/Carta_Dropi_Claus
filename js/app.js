@@ -5,6 +5,17 @@
    preguntas o regalos no hace falta tocar este archivo.
    ============================================================ */
 const app = document.getElementById('app');
+
+// Alto visible real. En algunos navegadores de celular (con barra abajo)
+// 1vh mide más que la pantalla que se ve y el contenido se sale; por eso
+// las medidas "vh" del CSS usan --vh, que aquí toma el alto visible.
+function medirAlto() {
+  const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.documentElement.style.setProperty('--vh', (h / 100) + 'px');
+}
+medirAlto();
+window.addEventListener('resize', medirAlto);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', medirAlto);
 const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Estado de la sesión: vive en memoria y se pierde al recargar.
